@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>Result Dashboard</h2>
+</div>
+
+<div class="container">
+
+    <div class="card result-box">
+
+        <h1>Prediction Result</h1>
+
+        <h2>🦠 Disease: {{ disease }}</h2>
+
+        <div class="badge">
+            Risk Level: {{ risk }}%
+        </div>
+
+        <p class="alert">{{ alert }}</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

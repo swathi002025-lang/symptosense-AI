@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Streak Calendar</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>📅 AI Streak Calendar</h2>
+    <a href="/">Home</a>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- MONTH + YEAR HEADER -->
+        <h1>📆 May 2026</h1>
+        <p>Track your daily health streak completion</p>
+
+        <hr>
+
+        <!-- CALENDAR GRID -->
+        <div id="calendar" class="calendar"></div>
+
+    </div>
+
+</div>
+
+<script>
+let totalTasksPerDay = 7;
+
+// Example stored data (you will later connect with real system)
+let streakData = JSON.parse(localStorage.getItem("streakData") || "[]");
+
+// generate 30 days
+let calendar = document.getElementById("calendar");
+
+for(let i = 1; i <= 30; i++){
+
+    // fake completed tasks for demo (replace with real logic later)
+    let completedTasks = Math.floor(Math.random() * 8); 
+
+    let box = document.createElement("div");
+    box.className = "dayBox";
+
+    // color logic
+    if(completedTasks === totalTasksPerDay){
+        box.style.background = "#00c853"; // full complete
+    } else if(completedTasks > 0){
+        box.style.background = "#ffb300"; // partial
+    } else {
+        box.style.background = "#d32f2f"; // none
+    }
+
+    box.innerHTML = `
+        <div style="font-size:18px;"><b>${i}</b></div>
+        <div style="font-size:12px;">${completedTasks} / ${totalTasksPerDay}</div>
+        <div style="font-size:10px;">streaks</div>
+    `;
+
+    // click to simulate completion
+    box.onclick = () => {
+        alert("Day " + i + " selected");
+    };
+
+    calendar.appendChild(box);
+}
+</script>
+
+<style>
+.calendar{
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap:10px;
+    margin-top:20px;
+}
+
+.dayBox{
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.dayBox:hover{
+    transform:scale(1.05);
+}
+</style>
+
+</body>
+</html>

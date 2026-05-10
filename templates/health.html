@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Progress</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>📈 AI Health Progress Analytics</h2>
+    <a href="/">Home</a>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- MONTH + YEAR -->
+        <h1>📅 May 2026 Health Report</h1>
+        <p>Daily AI-tracked health improvement over the month</p>
+
+        <hr>
+
+        <canvas id="healthChart"></canvas>
+
+    </div>
+
+</div>
+
+<script>
+
+// Function to generate days dynamically (1 to 30/31)
+let daysInMonth = 30; // you can change to 31 if needed
+
+let labels = [];
+let dataValues = [];
+
+for(let i = 1; i <= daysInMonth; i++){
+    labels.push(i); // 1,2,3,...30
+
+    // sample health improvement logic
+    dataValues.push(40 + Math.floor(Math.random() * 50));
+}
+
+const ctx = document.getElementById('healthChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: labels,
+
+        datasets: [{
+            label: "Health Improvement (%)",
+
+            data: dataValues,
+
+            borderColor: "#00ffcc",
+            backgroundColor: "rgba(0,255,204,0.2)",
+            fill: true,
+            tension: 0.4,
+            pointRadius: 4
+        }]
+    },
+
+    options: {
+        responsive: true,
+
+        scales: {
+
+            x: {
+                title: {
+                    display: true,
+                    text: "Day of Month (1 - " + daysInMonth + ")",
+                    color: "white"
+                }
+            },
+
+            y: {
+                title: {
+                    display: true,
+                    text: "Health %",
+                    color: "white"
+                },
+                min: 0,
+                max: 100
+            }
+        },
+
+        plugins: {
+            legend: {
+                labels: {
+                    color: "white"
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

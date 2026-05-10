@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SymptoSense AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>🧠 SymptoSense AI Health Analyzer</h2>
+    <div>
+        <a href="/guide">Guide</a>
+        <a href="/health">Health</a>
+        <a href="/calendar">Calendar</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🚨 AI Health Risk Analyzer</h1>
+        <p>Select your symptoms to detect disease & risk level</p>
+
+        <hr>
+
+        <!-- FORM START (IMPORTANT FIX) -->
+        <form action="/predict" method="post">
+
+            <div class="symptom-grid">
+
+                <div class="box red">
+                    <label>Fever 🔥</label>
+                    <select name="fever">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="box orange">
+                    <label>Cough 🤧</label>
+                    <select name="cough">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="box purple">
+                    <label>Headache 🤕</label>
+                    <select name="headache">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="box blue">
+                    <label>Fatigue 😴</label>
+                    <select name="fatigue">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="box green">
+                    <label>Leg Pain 🦵</label>
+                    <select name="leg_pain">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="box pink">
+                    <label>Back Pain 🪑</label>
+                    <select name="back_pain">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="box yellow">
+                    <label>Stomach Pain 🤢</label>
+                    <select name="stomach_pain">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="box darkred">
+                    <label>Chest Pain ❤️</label>
+                    <select name="chest_pain">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="box teal">
+                    <label>Breathing Issue 🌬</label>
+                    <select name="breathing">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <br>
+
+            <!-- SUBMIT BUTTON -->
+            <button type="submit" class="analyze-btn">
+                🔍 Analyze Health Risk
+            </button>
+
+        </form>
+        <!-- FORM END -->
+
+    </div>
+
+</div>
+
+</body>
+</html>

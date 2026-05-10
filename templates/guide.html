@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Health Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>🧠 Health Tracker Dashboard</h2>
+    <a href="/">Home</a>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📅 Daily Health Task Tracker</h1>
+        <p>Mark each activity when completed to maintain your streak 🔥</p>
+
+        <hr>
+
+        <!-- TASK LIST -->
+        <div id="tasks">
+
+            <div class="task">
+                <input type="checkbox" onclick="saveTask(this, 'water1')">
+                💧 07:00 AM - Drink Water
+            </div>
+
+            <div class="task">
+                <input type="checkbox" onclick="saveTask(this, 'exercise')">
+                🧘 06:30 AM - Yoga / Exercise
+            </div>
+
+            <div class="task">
+                <input type="checkbox" onclick="saveTask(this, 'breakfast')">
+                🍽 08:30 AM - Breakfast
+            </div>
+
+            <div class="task">
+                <input type="checkbox" onclick="saveTask(this, 'water2')">
+                💧 10:00 AM - Water Intake
+            </div>
+
+            <div class="task">
+                <input type="checkbox" onclick="saveTask(this, 'lunch')">
+                🍛 01:00 PM - Lunch
+            </div>
+
+            <div class="task">
+                <input type="checkbox" onclick="saveTask(this, 'walk')">
+                🚶 05:00 PM - Walk / Stretch
+            </div>
+
+            <div class="task">
+                <input type="checkbox" onclick="saveTask(this, 'dinner')">
+                🍽 08:00 PM - Dinner
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- STREAK -->
+        <h2>🔥 Daily Streak</h2>
+        <div id="streak">0 Days</div>
+
+        <button onclick="completeDay()">✔ Complete Day</button>
+        <button onclick="resetAll()" style="background:red;">Reset</button>
+
+    </div>
+
+</div>
+
+<script>
+let streak = localStorage.getItem("streak") || 0;
+document.getElementById("streak").innerText = streak + " Days 🔥";
+
+// restore saved tasks
+window.onload = function(){
+    document.querySelectorAll("input[type='checkbox']").forEach((box)=>{
+        let key = box.parentElement.innerText.trim();
+        if(localStorage.getItem(key) === "true"){
+            box.checked = true;
+        }
+    });
+};
+
+function saveTask(box, key){
+    localStorage.setItem(key, box.checked);
+}
+
+// check if all tasks done
+function completeDay(){
+    let allChecked = true;
+
+    document.querySelectorAll("input[type='checkbox']").forEach((box)=>{
+        if(!box.checked){
+            allChecked = false;
+        }
+    });
+
+    if(allChecked){
+        streak++;
+        localStorage.setItem("streak", streak);
+        document.getElementById("streak").innerText = streak + " Days 🔥";
+        alert("Great! Day Completed 🎉");
+    } else {
+        alert("Complete all tasks first ⚠");
+    }
+}
+
+function resetAll(){
+    localStorage.clear();
+    location.reload();
+}
+</script>
+
+<style>
+.task{
+    padding:10px;
+    margin:8px 0;
+    background: rgba(255,255,255,0.1);
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+</style>
+
+</body>
+</html>
